@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Search Team</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+  <main class="app">
+
+    <h1 class="page-title">Search Team</h1>
+
+    <!-- Search row -->
+    <form method="post" class="search-row" novalidate>
+      <input class="search-input" name="query" placeholder="Search" autocomplete="off">
+      <button class="search-btn" type="submit">Search</button>
+    </form>
+
+    <!-- Instructions -->
+    <p class="instructions">
+      Enter a team name or abbreviation (ex: Boston, LAL).<br>
+      You will then be taken to the team results page for your chosen team.
+    </p>
+
+    <!-- Tip -->
+    <div class="note-box">
+      Note: If your search doesn’t find a team, you may need to try a different spelling or use the 3-letter abbreviation.
+    </div>
+
+    <!-- Back -->
+    <a class="back-btn" href="{{ url_for('home') }}">Back</a>
+
+  </main>
+
+  <!-- Modal Popup -->
+  {% if error_message %}
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-title">Error</div>
+      <div class="modal-text">{{ error_message }}</div>
+
+      <div class="modal-actions single">
+        <button class="modal-continue" type="button" onclick="closeModal()">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function closeModal() {
+      // reload the page (GET) so the modal disappears
+      window.location.href = "{{ url_for('search_team') }}";
+    }
+  </script>
+  {% endif %}
+</body>
+</html>

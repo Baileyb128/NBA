@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>NBA Search Utility</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+  <main class="app">
+
+    <div class="logo-wrap">
+      <!-- Put NBA logo here: static/images/nba_logo.png -->
+      <img class="logo" src="{{ url_for('static', filename='images/nba_logo.png') }}" alt="NBA Logo">
+    </div>
+
+    <h1 class="title">NBA Search Utility</h1>
+
+    <p class="desc">
+      Search NBA teams and players quickly, and save favorite teams so you can open them in one click next time.
+    </p>
+
+    <section class="grid">
+      <!-- 1) Search Teams -->
+      <div class="card">
+        <img class="card-img" src="{{ url_for('static', filename='images/img_search_teams.png') }}" alt="Search Teams">
+        <a class="card-btn" href="{{ url_for('search_team') }}">Search Teams</a>
+      </div>
+
+      <!-- 2) Favorites List (disabled for Sprint 1) -->
+      <div class="card">
+        <img class="card-img" src="{{ url_for('static', filename='images/img_favorites.png') }}" alt="Favorites List">
+        <button class="card-btn" type="button" disabled>Favorites List</button>
+      </div>
+
+      <!-- 3) Search Players (disabled for Sprint 1) -->
+      <div class="card">
+        <img class="card-img" src="{{ url_for('static', filename='images/img_search_players.png') }}" alt="Search Players">
+        <button class="card-btn" type="button" disabled>Search Players</button>
+      </div>
+
+      <!-- 4) Help (disabled for Sprint 1) -->
+      <div class="card">
+        <img class="card-img" src="{{ url_for('static', filename='images/img_help.png') }}" alt="Help">
+        <button class="card-btn" type="button" disabled>Help</button>
+      </div>
+    </section>
+
+    <div class="exit-wrap">
+      <button class="exit-btn" type="button" onclick="tryExit()">Exit</button>
+    </div>
+
+    <p id="exitHint" class="exit-hint" hidden>
+      Your browser may block closing a tab automatically. You can close this tab/window normally.
+    </p>
+
+  </main>
+
+  <script>
+    function tryExit() {
+      window.close();
+      setTimeout(() => {
+        document.getElementById("exitHint").hidden = false;
+      }, 150);
+    }
+  </script>
+</body>
+</html>
